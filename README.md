@@ -40,7 +40,16 @@ Praesentibus qui heri exceptis …`, `qui hodie`, `post prandium`, bare name lis
 in the project that uses it (republic_sittings). On 12,684 resolutions it finds every dated head
 the earlier regex detector found, and 53 more, with one false find.
 
+## Text tools for pairing
+
+- `pairing`: tokens with 17th-century Dutch spelling folded, a word table learned from aligned
+  pairs (`learn_lexicon`, `carry`), cosine;
+- `align`: ordered alignment of two sequences with splits and lumps, human links (`force`,
+  `rule_out`) and a conflict list (a human link the alignment drops is listed, never silent);
+- `cut`: the `|||CUT|||` marker and finding where a given text begins in noisy HTR;
+- `dates`: weekday-checked dated heads ("Mercurij den 19e. Maij 1627"), Arabic and Roman days.
+
 ## Status
 
-0.1, private, in development. Design and plan: republic_sittings
-`docs/LESS_BLIND_TFIDF_DESIGN.md` and `docs/LESS_BLIND_TFIDF_PLAN.md`.
+0.1, in development. MIT licence (`LICENSE`). Design and plan live in the (private) project that
+uses it, republic_sittings: `docs/LESS_BLIND_TFIDF_DESIGN.md`, `docs/LESS_BLIND_TFIDF_PLAN.md`.
