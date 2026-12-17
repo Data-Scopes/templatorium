@@ -1,0 +1,59 @@
+# Attendance heads in the HTR of the States General's resolutions 1626–1630 (design §7.2).
+# Worked example. Its plugins (seed names, session dates) live in republic_sittings (sittings.templatorium_attendance);
+# elsewhere, pass them to Engine.from_profile(..., plugins={spec: callable}).
+[profile]
+name = "attendance_heads_1626_1630"
+task = "recognise"
+period = [1626, 1630]
+series = "ordinaris"
+
+[normalise]
+rules = "dutch_17c"
+
+[channels.anchors]
+phrases = "attendance_heads_1626_1630.json"   # sources: legacy republic-clean president searcher; praeside/praesentibus variant tables
+head_word_min = 0.7
+config = { char_match_threshold = 0.6, ngram_threshold = 0.5, levenshtein_threshold = 0.75, ignorecase = true, ngram_size = 2, skip_size = 2 }
+
+[channels.slots]                 # delegates' names
+seed = ["sittings.templatorium_attendance:delegate_names"]   # lab_delegates_master_1610_1630, read-only
+bootstrap = true
+learn_min = 3
+not_learned = ["warop", "dars"]
+after_labels = ["present", "president", "heri", "hodie"]
+lead = '(?:met|de\s+heer(?:en)?|den\s+heere|et|exceptis|excepto|sonder|behalven?|praeter)'
+stop = ["Is", "Syn", "Synde", "Ontfangen", "Opt", "Opde", "Op", "Noch", "Alsoo", "Gelesen", "Gehoort", "Vermits"]
+max_words = 4
+runs = true
+run_min_known = 4
+run_share = 0.6
+extra_items = '^(?:eenige\s+extraordinaris|extraordinaris|van\s+\w+|de\s+heer(?:en)?|heer|jr\.?|w\.|j\.|d\.|c\.|h\.|a\.)$'
+not_values = ["van", "der", "den", "heer", "heeren", "ende", "eenige", "extraordinaris", "present", "president",
+  "praesent", "presens", "synde", "is", "syn", "opt", "opde", "ontfangen", "noch", "item", "holland", "hollant",
+  "zeelant", "utrecht", "vriesland", "frieslant", "overyssel", "groningen", "gelderlant", "waerop", "by", "bie",
+  # months: part of a date, never a name (3187-242/3: Dominica den xven. octob Ploos, …)
+  "januarii", "januari", "jan", "febr", "februarii", "maert", "martii", "martij", "april", "aprilis", "mey", "maii", "maij",
+  "junii", "junij", "julii", "julij", "aug", "augusti", "sept", "septembris", "octob", "octobris", "novemb", "novembris",
+  "decemb", "decembris"]
+
+[channels.dates]                 # session dates after a head (Veneris den xixen. Martij 1627)
+plugin = "sittings.templatorium_attendance:session_dates"
+
+[recognise]
+gap = 40
+kind_order = ["afternoon", "heri", "present", "date", "names"]
+label_kind = { president = "present", date = "date", hodie = "afternoon" }
+needs_support = ["present"]      # the word alone is running text
+min_known_after_anchor = 2
+full_slots = 4
+weights = { anchors = 1.0, slots = 1.0, dates = 1.0 }
+
+[reject]                         # a bare run of names that is a committee or petitioners, not attendance
+before = '(?:committ|gedeput|versoch|rapport|verclaer|gecompar|gesonden|gelast|heeft|hebben|syn\s+ter)\w*[^.]{0,60}$'
+after = '^\W{0,3}(?:om|omme|tot|op\s+rapport|die|hebben|sullen|ten\s+eynde|met)\b'
+within = "\\b(?:d'?|de\\s+)?heer(?:en)?\\b|in\\s+handen|committ|gecommit|versouck|versoeck|requeste|supplia|geteeckent"
+given = '(?:Jan|Jop|Joris|Claes|Cornelis|Dirck|Adriaen|Pieter|Willem|Jacob|Gysbert|Hendrick|Symon|Simon|Aert|Thomas|Jacques|Abraham|Isaack|Gerrit|Arent|Lambert|Huybert|Maerten|Marten|Frans|Ir)\b\s+\S'
+short_share = 0.7
+
+[calibration]
+truth = ["old detector's dated heads (recall)", "review: inputs/attendance_heads_review.csv (precision)"]

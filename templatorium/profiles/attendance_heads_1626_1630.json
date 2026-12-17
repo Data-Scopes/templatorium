@@ -1,0 +1,53 @@
+[
+ {
+  "phrase": "Present de Heeren",
+  "label": "present",
+  "variants": [
+   "Praesent de Heeren",
+   "Presentibus de Heeren",
+   "Praesentibus de Heeren",
+   "Present den Heere",
+   "Presens de Heeren",
+   "Apresent de heeren"
+  ]
+ },
+ {
+  "phrase": "President den Heere",
+  "label": "president",
+  "variants": [
+   "Praesident den Heere",
+   "Praeside den Heere",
+   "Preside den Heere",
+   "President de Heere"
+  ]
+ },
+ {
+  "phrase": "Praeside et Praesentibus qui heri",
+  "label": "heri",
+  "variants": [
+   "Praesentibus qui heri",
+   "Presentibus qui heri",
+   "Praesentes qui heri",
+   "Presentes qui heri",
+   "Praeside et Presentibus qui heri",
+   "Praeside et Praesentibus quiheri"
+  ]
+ },
+ {
+  "phrase": "Praeside et Praesentibus qui hodie",
+  "label": "hodie",
+  "variants": [
+   "Praesentibus qui hodie",
+   "Presentibus qui hodie",
+   "Praeside et Presentibus qui hodie"
+  ]
+ },
+ {
+  "phrase": "post prandium",
+  "label": "afternoon",
+  "variants": [
+   "post prandiu",
+   "post prandum"
+  ]
+ }
+]
